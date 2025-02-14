@@ -1,6 +1,6 @@
 ﻿namespace AssessmentLib
 {
-/// <summary>
+    /// <summary>
     /// Name: First Last
     /// Section: A05
     /// </summary>
@@ -13,8 +13,55 @@
          * Commit early and commit often.
          */
 
+
+
         //TODO: Activity 1: Properties
         //code activity 1 properties here
+
+        private int _HomeScore;
+        private DateTime _GameDate;
+        private string _HomeTeam;
+        private int _VisitingScore;
+        private string _VisitingTeam;
+
+        public string HomeTeam
+        {
+            get { return _HomeTeam; }
+            private set
+            {
+                _HomeTeam = value.Trim();
+            }
+        }
+
+        public string VisitingTeam
+        {
+            get { return _VisitingTeam; }
+            private set
+            {
+                _VisitingTeam = value.Trim();
+            }
+        }
+
+        public DateTime GameDate
+        {
+            get { return _GameDate; }
+            set
+            {
+                _GameDate = value;
+            }
+        }
+
+        public int HomeScore
+        {
+            get { return _HomeScore; }
+            set { _HomeScore = value; }
+        }
+
+        public int VisitingScore
+        {
+            get { return _VisitingScore; }
+            set { _VisitingScore = value; }
+        }
 
 
         //TODO: Activity 2: Properties
@@ -23,11 +70,31 @@
 
         //TODO: Activity1 and 2 Constructor
         //code constructor here
+        public Game(string hometeam, string visitingteam, DateTime gamedate, int homescore = 0, int visitingscore = 0)
+        {
+            if (hometeam == null || visitingteam == null)
+            {
+                throw new ArgumentNullException("Home Town is required.");
+            }
+
+            if (homescore < 0 || visitingscore < 0)
+            {
+                throw new ArgumentException("The value of Homescore and Visiting score should be non-negative (0 or greater).");
+            }
+            HomeTeam = hometeam;
+            VisitingTeam = visitingteam;
+            GameDate = gamedate;
+            HomeScore = homescore;
+            VisitingScore = visitingscore;
+        }
 
 
         //TODO: Activity1
         //code ToString method here
-
+        public override string ToString()
+        {
+            return $"{GameDate.ToString("MM-dd-yyyy")},{HomeScore},{HomeTeam},{VisitingScore},{VisitingTeam}";
+        }
 
     }
 }

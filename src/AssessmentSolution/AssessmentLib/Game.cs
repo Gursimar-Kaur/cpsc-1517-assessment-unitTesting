@@ -87,7 +87,7 @@
             {
                 if (value == null)
                 {
-                    throw new ArgumentNullException("Home Town is required.");
+                    throw new ArgumentNullException("Visiting Team is required.");
                 }
                     _VisitingTeam = value.Trim();
             }

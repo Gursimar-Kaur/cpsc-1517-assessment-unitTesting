@@ -53,6 +53,32 @@ namespace AssessmentUnitTests
         #region Activity 2 tests
         //code your 2 test methods here
 
+        [Theory]
+        [InlineData(0)]
+        [InlineData(5)]
+        public void ChangeHorsePower(int testvalues)
+        {
+            //execution
+            Game sut = new Game("Something", "XYZ", DateTime.Today);
+            sut.HomeScore = testvalues;
+
+            //assertion
+            sut.HomeScore.Should().Be(testvalues);
+
+        }
+
+        [Fact]
+        public void ChangeGameDate()
+        {
+            //setup
+            DateTime checkvalue = DateTime.Today.AddDays(2);
+            //execution
+            Game sut = new Game("Something", "XYZ", DateTime.Today);
+            Action act  = () => sut.GameDate = checkvalue;
+            //assertion
+            act.Should().Throw<ArgumentException>().WithMessage($"*{checkvalue}*");
+        }
+
         #endregion
     }
 }
